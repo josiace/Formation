@@ -333,7 +333,7 @@ main > ul > li::marker { color: var(--emerald-600); }
     position: relative;
     overflow: hidden;
     background:
-        radial-gradient(ellipse at 85% 15%, rgba(240, 180, 41, 0.25), transparent 55%),
+        radial-gradient(ellipse at 85% 15%, rgba(52, 211, 153, 0.28), transparent 55%),
         radial-gradient(ellipse at 10% 90%, rgba(45, 212, 191, 0.35), transparent 55%),
         linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
     background-size: 200% 200%;
