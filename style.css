@@ -1,26 +1,27 @@
 /* ============================================================
-   style.css — SETG-Tech · Design VIP (bleu nuit & or)
+   style.css — SETG-Tech · Design VIP animé (bleu nuit & or)
    ============================================================ */
 
 :root {
-    --navy-900: #0a1c3d;
-    --navy-800: #0e2a5c;
-    --navy-700: #133a7c;
-    --blue-500: #1d5fd6;
-    --blue-100: #e8f0ff;
+    --navy-900: #081733;
+    --navy-800: #0d2450;
+    --navy-700: #123468;
+    --blue-500: #2b6cf5;
+    --blue-400: #5b8ff7;
+    --blue-100: #e9f0ff;
     --gold-500: #f0b429;
     --gold-400: #ffca4b;
     --gold-600: #d99a0b;
     --ink-900: #14213d;
     --ink-600: #4a5568;
-    --bg-page: #f4f6fb;
+    --bg-page: #f3f5fb;
     --card: #ffffff;
     --line: #e3e8f2;
     --success: #1da851;
     --whatsapp: #25d366;
-    --radius: 14px;
-    --shadow-sm: 0 2px 6px rgba(10, 28, 61, 0.08);
-    --shadow-md: 0 10px 30px rgba(10, 28, 61, 0.12);
+    --radius: 16px;
+    --shadow-sm: 0 2px 8px rgba(8, 23, 51, 0.08);
+    --shadow-md: 0 14px 38px rgba(8, 23, 51, 0.16);
     --shadow-gold: 0 8px 24px rgba(240, 180, 41, 0.35);
 }
 
@@ -35,7 +36,7 @@ html {
 }
 
 body {
-    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
     font-size: 16px;
     line-height: 1.7;
     color: var(--ink-900);
@@ -43,6 +44,12 @@ body {
     padding: 0 18px;
     max-width: 1150px;
     margin: auto;
+    animation: pageIn 0.6s ease both;
+}
+
+@keyframes pageIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 h1, h2, h3, h4 {
@@ -63,12 +70,15 @@ a:focus {
     outline: none;
 }
 
-/* ---------- Boutons ---------- */
+/* ============================================================
+   BOUTONS
+   ============================================================ */
 .btn-primary,
 .btn-secondary,
 .btn-whatsapp {
+    position: relative;
     display: inline-block;
-    padding: 12px 26px;
+    padding: 13px 28px;
     margin: 10px 8px 20px 0;
     border-radius: 999px;
     cursor: pointer;
@@ -77,8 +87,30 @@ a:focus {
     font-size: 0.95rem;
     text-align: center;
     text-decoration: none;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
+
+/* Balayage lumineux au survol */
+.btn-primary::after,
+.btn-whatsapp::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.55s ease;
+}
+.btn-primary:hover::after,
+.btn-primary:focus::after,
+.btn-whatsapp:hover::after,
+.btn-whatsapp:focus::after {
+    left: 130%;
+}
+
 .btn-primary {
     background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
     color: var(--navy-900);
@@ -87,12 +119,14 @@ a:focus {
 }
 .btn-primary:hover,
 .btn-primary:focus {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(240, 180, 41, 0.45);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 14px 34px rgba(240, 180, 41, 0.5);
     outline: none;
     text-decoration: none;
     color: var(--navy-900);
 }
+.btn-primary:active { transform: translateY(-1px) scale(0.99); }
+
 .btn-secondary {
     background: transparent;
     color: var(--navy-800);
@@ -104,12 +138,16 @@ a:focus {
     color: #fff;
     outline: none;
     text-decoration: none;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
 }
+.btn-secondary:active { transform: translateY(-1px); }
+
 .btn-whatsapp {
-    background: var(--whatsapp);
+    background: linear-gradient(135deg, #2fe372, var(--whatsapp));
     color: #fff;
     border: none;
-    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+    box-shadow: 0 8px 22px rgba(37, 211, 102, 0.4);
 }
 .btn-whatsapp:hover,
 .btn-whatsapp:focus {
@@ -117,38 +155,48 @@ a:focus {
     color: #fff;
     outline: none;
     text-decoration: none;
-    transform: translateY(-2px);
+    transform: translateY(-3px) scale(1.02);
 }
 
-/* ---------- Header ---------- */
+/* ============================================================
+   HEADER + NAVIGATION (menu burger animé)
+   ============================================================ */
 header {
     position: sticky;
     top: 0;
-    z-index: 50;
-    background: linear-gradient(120deg, var(--navy-900) 0%, var(--navy-700) 100%);
+    z-index: 100;
+    background: linear-gradient(120deg, rgba(8, 23, 51, 0.97), rgba(18, 52, 104, 0.97));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     padding: 12px 18px;
-    margin: 0 -18px 0 -18px;
+    margin: 0 -18px;
     box-shadow: var(--shadow-md);
 }
 
 .brand {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+.brand-logo {
+    display: flex;
+    align-items: center;
     gap: 10px;
-    justify-content: center;
-    margin-bottom: 6px;
 }
 .brand img {
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     border: 2px solid var(--gold-500);
     object-fit: cover;
+    transition: transform 0.4s ease;
 }
+.brand-logo:hover img { transform: rotate(8deg) scale(1.06); }
 .brand span {
     font-family: 'Poppins', sans-serif;
     font-weight: 800;
-    font-size: 1.1rem;
+    font-size: 1.12rem;
     color: #fff;
     letter-spacing: 0.5px;
 }
@@ -157,6 +205,34 @@ header {
     font-style: normal;
 }
 
+/* Bouton burger : caché sur desktop */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.nav-toggle:hover { background: rgba(255, 255, 255, 0.16); transform: scale(1.05); }
+.nav-toggle span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    border-radius: 3px;
+    background: var(--gold-400);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.nav-open .nav-toggle span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
 header nav ul {
     list-style: none;
     display: flex;
@@ -164,33 +240,52 @@ header nav ul {
     flex-wrap: wrap;
 }
 header nav ul li {
-    margin: 2px 6px;
+    margin: 2px 5px;
 }
 header nav ul li a {
+    position: relative;
+    display: inline-block;
     color: rgba(255, 255, 255, 0.92);
     font-weight: 600;
     font-size: 0.92rem;
-    padding: 7px 14px;
+    padding: 7px 15px;
     border-radius: 999px;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
+header nav ul li a::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    bottom: 3px;
+    height: 2px;
+    background: var(--gold-400);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+}
+header nav ul li a:hover::after { transform: scaleX(1); }
 header nav ul li a:hover,
 header nav ul li a:focus {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.1);
     color: #fff;
     text-decoration: none;
     outline: none;
+    transform: translateY(-1px);
 }
 header nav ul li a[aria-current="page"] {
     background: var(--gold-500);
     color: var(--navy-900);
     font-weight: 700;
 }
+header nav ul li a[aria-current="page"]::after { display: none; }
 
-/* ---------- Contenu principal ---------- */
+/* ============================================================
+   CONTENU
+   ============================================================ */
 main {
     background-color: var(--card);
-    padding: 40px 46px;
+    padding: 42px 46px;
     border-radius: var(--radius);
     box-shadow: var(--shadow-sm);
     margin: 28px 0 46px 0;
@@ -199,10 +294,10 @@ main {
 h1 {
     margin-bottom: 22px;
     color: var(--navy-900);
-    font-size: 2.1rem;
+    font-size: 2.15rem;
 }
 main h2 {
-    margin: 38px 0 16px 0;
+    margin: 40px 0 16px 0;
     color: var(--navy-800);
     padding-left: 14px;
     border-left: 5px solid var(--gold-500);
@@ -229,31 +324,87 @@ li {
     margin-bottom: 8px;
     color: var(--ink-600);
 }
-main > ul > li::marker {
-    color: var(--gold-600);
-}
+main > ul > li::marker { color: var(--gold-600); }
 
-/* ---------- Héro (accueil) ---------- */
+/* ============================================================
+   HÉRO ANIMÉ
+   ============================================================ */
 #hero {
+    position: relative;
+    overflow: hidden;
     background:
-        radial-gradient(ellipse at 85% 15%, rgba(240, 180, 41, 0.22), transparent 55%),
-        radial-gradient(ellipse at 10% 90%, rgba(29, 95, 214, 0.35), transparent 55%),
+        radial-gradient(ellipse at 85% 15%, rgba(240, 180, 41, 0.25), transparent 55%),
+        radial-gradient(ellipse at 10% 90%, rgba(43, 108, 245, 0.4), transparent 55%),
         linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+    background-size: 200% 200%;
     border-radius: var(--radius);
-    padding: 58px 48px;
+    padding: 60px 50px;
     margin: 28px 0 30px 0;
     box-shadow: var(--shadow-md);
+    animation: heroShift 14s ease-in-out infinite alternate;
 }
+
+@keyframes heroShift {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+/* Formes flottantes décoratives */
+#hero::before,
+#hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+#hero::before {
+    width: 220px;
+    height: 220px;
+    right: -60px;
+    top: -60px;
+    background: radial-gradient(circle, rgba(240, 180, 41, 0.28), transparent 70%);
+    animation: floatSlow 7s ease-in-out infinite alternate;
+}
+#hero::after {
+    width: 160px;
+    height: 160px;
+    left: -50px;
+    bottom: -50px;
+    background: radial-gradient(circle, rgba(91, 143, 247, 0.35), transparent 70%);
+    animation: floatSlow 9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatSlow {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(18px, 14px) scale(1.12); }
+}
+
+#hero > * {
+    position: relative;
+    z-index: 1;
+    animation: riseIn 0.8s ease both;
+}
+#hero > *:nth-child(1) { animation-delay: 0.05s; }
+#hero > *:nth-child(2) { animation-delay: 0.18s; }
+#hero > *:nth-child(3) { animation-delay: 0.32s; }
+#hero > *:nth-child(4) { animation-delay: 0.46s; }
+#hero > *:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes riseIn {
+    from { opacity: 0; transform: translateY(26px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 #hero h1 {
     color: #fff;
-    font-size: 2.35rem;
-    max-width: 640px;
+    font-size: 2.4rem;
+    max-width: 660px;
 }
 #hero h2 {
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(255, 255, 255, 0.9);
     font-size: 1.08rem;
     font-weight: 400;
-    max-width: 680px;
+    max-width: 700px;
     border: none;
     padding: 0;
     margin: 18px 0 10px 0;
@@ -266,16 +417,24 @@ main > ul > li::marker {
 #hero p.hero-badge {
     display: inline-block;
     background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(240, 180, 41, 0.5);
+    border: 1px solid rgba(240, 180, 41, 0.55);
     color: var(--gold-400);
     border-radius: 999px;
     padding: 6px 16px;
     font-size: 0.85rem;
     font-weight: 600;
     margin: 0 0 18px 0;
+    animation: riseIn 0.8s ease both, pulseGlow 3s ease-in-out 1.2s infinite;
 }
 
-/* ---------- Cartes de formation ---------- */
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(240, 180, 41, 0.35); }
+    50% { box-shadow: 0 0 0 8px rgba(240, 180, 41, 0); }
+}
+
+/* ============================================================
+   CARTES DE FORMATION
+   ============================================================ */
 #formations-summary {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -291,36 +450,40 @@ main > ul > li::marker {
     border-radius: var(--radius);
     padding: 24px 22px;
     box-shadow: var(--shadow-sm);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 .formation-item:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-md);
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-md), 0 0 0 1px rgba(240, 180, 41, 0.35);
+    border-top-color: var(--gold-400);
 }
 .formation-item h3 {
     margin-top: 0;
     color: var(--navy-800);
     font-size: 1.08rem;
+    transition: color 0.3s ease;
 }
-.formation-item p {
-    font-size: 0.93rem;
-}
+.formation-item:hover h3 { color: var(--blue-500); }
+.formation-item p { font-size: 0.93rem; }
 
-/* ---------- Section formations (page dédiée) ---------- */
-#sommaire ul {
-    list-style: none;
-    margin-left: 0;
-}
+/* ============================================================
+   PAGE FORMATIONS
+   ============================================================ */
+#sommaire ul { list-style: none; margin-left: 0; }
 #sommaire li {
     background: var(--blue-100);
-    border-radius: 10px;
-    padding: 10px 16px;
+    border-radius: 12px;
+    padding: 11px 16px;
     margin-bottom: 8px;
     font-weight: 500;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
-#sommaire li a {
-    font-weight: 700;
+#sommaire li:hover {
+    transform: translateX(6px);
+    background: #dfe9ff;
+    box-shadow: var(--shadow-sm);
 }
+#sommaire li a { font-weight: 700; }
 
 section[id^="formation-"],
 #informatique-base,
@@ -334,12 +497,21 @@ section[id^="formation-"],
     border-radius: var(--radius);
     padding: 26px 30px;
     margin-top: 30px;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+section[id^="formation-"]:hover,
+#informatique-base:hover,
+#python:hover,
+#apps-mobiles:hover,
+#sketchware:hover,
+#montage-video:hover,
+#graphisme:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
 }
 section[id] > h3,
 #simple-title,
-#vip-title {
-    margin-top: 22px;
-}
+#vip-title { margin-top: 22px; }
 
 .badge-promo {
     display: inline-block;
@@ -352,13 +524,11 @@ section[id] > h3,
     margin-left: 6px;
     vertical-align: middle;
     box-shadow: var(--shadow-gold);
+    animation: pulseGlow 2.6s ease-in-out infinite;
 }
 
 /* ---------- Modalités ---------- */
-#modalites ul {
-    list-style: none;
-    margin-left: 0;
-}
+#modalites ul { list-style: none; margin-left: 0; }
 #modalites li {
     padding-left: 30px;
     position: relative;
@@ -387,9 +557,29 @@ blockquote {
     margin: 18px 0;
     font-style: italic;
     color: var(--ink-900);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+blockquote:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-sm);
 }
 
-/* ---------- Formulaires ---------- */
+/* ============================================================
+   ANIMATIONS AU SCROLL (classe .reveal ajoutée par main.js)
+   ============================================================ */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================================
+   FORMULAIRES
+   ============================================================ */
 form label {
     display: block;
     margin-top: 16px;
@@ -409,7 +599,7 @@ form textarea {
     font-size: 1rem;
     font-family: inherit;
     background: #fbfcff;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 form input:focus,
 form select:focus,
@@ -417,17 +607,20 @@ form textarea:focus {
     border-color: var(--gold-500);
     outline: none;
     box-shadow: 0 0 0 4px rgba(240, 180, 41, 0.18);
+    transform: translateY(-1px);
 }
 form button[type="submit"] {
     margin-top: 22px;
     width: 100%;
 }
 
-/* ---------- Footer ---------- */
+/* ============================================================
+   FOOTER
+   ============================================================ */
 footer {
     background: linear-gradient(120deg, var(--navy-900) 0%, var(--navy-800) 100%);
     color: rgba(255, 255, 255, 0.85);
-    padding: 34px 20px;
+    padding: 36px 20px;
     text-align: center;
     font-size: 0.9rem;
     border-radius: var(--radius) var(--radius) 0 0;
@@ -442,57 +635,83 @@ footer .footer-content nav a {
     margin: 0 6px;
     display: inline-block;
     padding: 3px 4px;
+    transition: transform 0.2s ease, color 0.2s ease;
 }
 footer .footer-content nav a:hover,
 footer .footer-content nav a:focus {
     color: #fff;
     text-decoration: underline;
     outline: none;
+    transform: translateY(-2px);
 }
 
-/* ---------- Responsive ---------- */
+/* ============================================================
+   RESPONSIVE : menu burger actif sous 768px
+   ============================================================ */
 @media (max-width: 768px) {
-    body {
-        padding: 0 12px;
+    body { padding: 0 12px; }
+    header { margin: 0 -12px; padding: 10px 14px; }
+
+    .brand { margin-bottom: 0; }
+
+    /* Burger visible, menu replié par défaut */
+    .nav-toggle { display: flex; }
+
+    header nav {
+        overflow: hidden;
+        max-height: 0;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: max-height 0.4s ease, opacity 0.35s ease, transform 0.35s ease;
     }
-    header {
-        margin: 0 -12px;
-        padding: 10px 12px;
+    .nav-open header nav {
+        max-height: 480px;
+        opacity: 1;
+        transform: translateY(0);
     }
     header nav ul {
         flex-direction: column;
-        align-items: center;
+        align-items: stretch;
+        padding-top: 10px;
     }
     header nav ul li {
         margin: 3px 0;
+        animation: riseIn 0.35s ease both;
     }
-    main {
-        padding: 26px 20px;
-        margin: 20px 0 32px 0;
+    .nav-open header nav ul li:nth-child(1) { animation-delay: 0.05s; }
+    .nav-open header nav ul li:nth-child(2) { animation-delay: 0.1s; }
+    .nav-open header nav ul li:nth-child(3) { animation-delay: 0.15s; }
+    .nav-open header nav ul li:nth-child(4) { animation-delay: 0.2s; }
+    .nav-open header nav ul li:nth-child(5) { animation-delay: 0.25s; }
+    .nav-open header nav ul li:nth-child(6) { animation-delay: 0.3s; }
+
+    header nav ul li a {
+        display: block;
+        text-align: center;
     }
-    #hero {
-        padding: 38px 24px;
-        margin: 20px 0 22px 0;
-    }
-    #hero h1 {
-        font-size: 1.7rem;
-    }
-    h1 {
-        font-size: 1.6rem;
-    }
-    main h2 {
-        font-size: 1.25rem;
-    }
+    header nav ul li a::after { display: none; }
+
+    main { padding: 26px 20px; margin: 20px 0 32px 0; }
+    #hero { padding: 40px 24px; margin: 20px 0 22px 0; }
+    #hero h1 { font-size: 1.7rem; }
+    h1 { font-size: 1.6rem; }
+    main h2 { font-size: 1.25rem; }
     section[id^="formation-"],
     #informatique-base,
     #python,
     #apps-mobiles,
     #sketchware,
     #montage-video,
-    #graphisme {
-        padding: 20px 18px;
+    #graphisme { padding: 20px 18px; }
+    footer { margin: 0 -12px; }
+}
+
+/* Accessibilité : réduire les animations si demandé */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
-    footer {
-        margin: 0 -12px;
-    }
+    .reveal { opacity: 1; transform: none; }
 }
